@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>浦发银行公众号</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        body {
+            background-color: #f7f7f7;
+        }
+        .head {
+            background-color: #333333;
+            color: #ffffff;
+            padding: 16px;
+            text-align: center;
+            font-size: 17px;
+        }
+        .box {
+            background-color: #ffffff;
+            margin: 15px;
+            border-radius: 10px;
+            padding: 25px;
+        }
+        .item {
+            display: flex;
+            padding: 12px 0;
+            border-bottom: 1px solid #eeeeee;
+        }
+        .label {
+            width: 80px;
+            color: #666666;
+        }
+        .value {
+            flex: 1;
+            color: #333333;
+        }
+        .foot {
+            text-align: center;
+            color: #999999;
+            padding: 20px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="head">浦发银行公众号</div>
+    <div class="box">
+        <div class="item">
+            <div class="label">姓名</div>
+            <div class="value" id="name">未设置</div>
+        </div>
+        <div class="item">
+            <div class="label">工号</div>
+            <div class="value" id="empNo">未设置</div>
+        </div>
+        <div class="item">
+            <div class="label">部门</div>
+            <div class="value" id="dept">未设置</div>
+        </div>
+        <div class="item">
+            <div class="label">职位</div>
+            <div class="value" id="position">未设置</div>
+        </div>
+        <div class="item">
+            <div class="label">有效期</div>
+            <div class="value" id="validity">未设置</div>
+        </div>
+    </div>
+    <div class="foot">浦发银行 © 版权所有</div>
+
+    <script>
+        // 读取URL参数并显示员工信息
+        const urlParams = new URLSearchParams(window.location.search);
+        document.getElementById('name').textContent = urlParams.get('name') || '未设置';
+        document.getElementById('empNo').textContent = urlParams.get('empNo') || '未设置';
+        document.getElementById('dept').textContent = urlParams.get('dept') || '未设置';
+        document.getElementById('position').textContent = urlParams.get('position') || '未设置';
+        document.getElementById('validity').textContent = urlParams.get('validity') || '未设置';
+    </script>
+</body>
+</html>
+
